@@ -13,7 +13,7 @@
 			description: `Grâce à ma formation en musicothérapie, je sais m'adapter aux besoins uniques de chaque élève. Lors de nos cours, nous travaillons généralement sur un morceau choisi par l'élève. Nous réalisons également des exercices et des morceaux ciblés en fonction des besoins spécifiques de l'élève. Je m'assure que l'apprentissage soit agréable, en mettant l'accent sur le plaisir musical et le confort de jeu.`
 		},
 		{
-			title: 'Eveil musical',
+			title: 'Éveil musical',
 			description:
 				'L’éveil musical concerne les enfants de moins de 5 ans. L’enfant entre dans l’univers de la musique à travers la découverte et l’improvisation instrumentale ou vocale.'
 		},
@@ -46,7 +46,7 @@
 		},
 		{
 			id: 4,
-			name: 'Improvision',
+			name: 'Improvisation',
 			designation: 'Apprentissage de l’expression musicale à travers le piano.',
 			image: Improvisation
 		},
@@ -61,12 +61,12 @@
 
 <div class="flex w-screen flex-col gap-6 p-10 lg:p-20 2xl:flex-row-reverse">
 	<div class="flex w-full flex-col items-start justify-start 2xl:h-full 2xl:w-1/2 2xl:p-20">
-		<div class="text-4xl font-bold 2xl:text-6xl">
+		<h2 class="text-4xl font-bold 2xl:text-6xl">
 			L'apprentissage du piano
 			<span class="font-black text-[#6d83d3] hover:italic hover:underline">adapté</span>
 			à vos envies
-		</div>
-		<Accordion.Root type="single" class="mt-10 w-full 2xl:mt-36">
+		</h2>
+		<Accordion.Root type="single" class="mt-10 w-full">
 			{#each content as item, index (item.title + index)}
 				<Accordion.Item class="border-none" value={index.toFixed()}>
 					<Accordion.Trigger class="text-xl font-extrabold 2xl:text-2xl"
@@ -78,8 +78,15 @@
 				</Accordion.Item>
 			{/each}
 		</Accordion.Root>
+		<a
+			href="#contact"
+			onclick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+			class="mt-10 inline-block rounded-full bg-[#6d83d3] px-6 py-3 text-sm font-bold text-white shadow transition-colors hover:bg-[#5a6fbb]"
+		>
+			Réserver un cours →
+		</a>
 	</div>
-	<div class="w-full 2xl:h-screen 2xl:w-1/2">
+	<div class="w-full overflow-hidden 2xl:h-screen 2xl:w-1/2">
 		<div class="flex h-full w-full 2xl:p-20">
 			<AnimatedTooltip items={people} />
 		</div>

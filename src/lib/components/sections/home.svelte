@@ -12,6 +12,10 @@
 	onMount(() => {
 		show = true;
 	});
+
+	function scrollToContact() {
+		document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+	}
 </script>
 
 <!-- svelte-ignore a11y_media_has_caption -->
@@ -26,11 +30,11 @@
 <!-- 	<source src={BgVideo} type="video/mp4" /> -->
 <!-- </video> -->
 <div
-	class="flex h-full w-full flex-col items-center justify-center gap-20 p-10 lg:flex-row 2xl:p-20"
+	class="flex h-full w-full flex-col items-center justify-center gap-20 overflow-hidden p-10 lg:flex-row 2xl:p-20"
 >
 	{#if show}
 		<div
-			class="mt-10 flex h-full w-full flex-col items-center justify-center gap-10 2xl:h-full 2xl:w-1/3"
+			class="mt-10 flex h-full w-full flex-col items-center justify-center gap-10 lg:w-1/2 2xl:h-full 2xl:w-1/3"
 		>
 			<div
 				class="relative flex flex-col items-center"
@@ -68,7 +72,7 @@
 				/>
 			</div>
 			<div
-				class="z-30 text-center text-4xl font-black"
+				class="z-30 flex flex-col items-center gap-4 text-center"
 				transition:fly={{
 					x: show ? 200 : -50,
 					duration: 1000,
@@ -76,28 +80,29 @@
 					opacity: 0
 				}}
 			>
-				Musicothérapeute clinicienne et professeure de piano
+				<h1 class="text-4xl font-black">Musicothérapeute clinicienne et professeure de piano</h1>
+				<p class="text-sm font-semibold text-[#de7433]">Sallanches – Haute-Savoie (74)</p>
+				<button
+					onclick={scrollToContact}
+					class="mt-2 rounded-full bg-[#de7433] px-6 py-3 text-sm font-bold text-white shadow hover:bg-[#c4622a] transition-colors"
+				>
+					Prendre contact
+				</button>
 			</div>
 		</div>
 		<section
-			class="justify-center 2xl:w-1/2"
+			class="justify-center lg:w-1/2 2xl:w-1/2"
 			in:fly={{ x: 200, duration: 1000, easing: quintOut, delay: 200 }}
 		>
-			<h2 class="text-4xl font-black">Bonjour!</h2>
-			<br /> <br />
+			<h2 class="text-4xl font-black">Je vous accompagne par la musique</h2>
+			<br />
 			<p class="text-sm font-semibold 2xl:text-xl">
-				Je m’appelle Mathilde Guer, j’exerce les métiers de musicothérapeute clinicienne et de
-				professeur de piano en Haute-Savoie. Mon parcours musical a débuté durant mon enfance par
-				l’apprentissage de la guitare puis du piano en conservatoire à rayonnement régional (Annecy
-				et Montpellier). Aujourd’hui je pratique également la clarinette. <br /> <br />
-				Je me suis formée à l’université Paul Valéry Montpellier 3 en tant que musicothérapeute clinicienne.
-				Ce diplôme est reconnu par la Fédération Française des Musicothérapeutes (voir liens utiles).
+				Je m’appelle Mathilde Guer, musicothérapeute clinicienne diplômée de l’Université Paul
+				Valéry Montpellier 3 (diplôme reconnu par la Fédération Française des Musicothérapeutes) et
+				professeure de piano en Haute-Savoie.
 				<br /><br />
-				J’ai choisi d’utiliser le piano comme outil d’enseignement pour partager un savoir créatif et
-				expressif pouvant être utilisé pour notre bien-être tout au long de notre vie. L’envie de pratiquer
-				le métier de musicothérapeute clinicienne m’est venue par la volonté d’utiliser les divers effets
-				bénéfiques de la musique dans les domaines cognitifs, affectifs, sociaux et moteurs, dans un
-				cadre de soin thérapeutique.
+				Je mets la musique au service du bien-être — que ce soit à travers un accompagnement
+				thérapeutique ou l’apprentissage du piano, à tout âge et à votre rythme.
 			</p>
 		</section>
 	{/if}

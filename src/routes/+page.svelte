@@ -42,19 +42,19 @@
 </div>
 
 <div bind:this={scrollContainer} {onscroll} class="h-screen overflow-auto">
-	<section id="0" class="relative bg-[#fce7df] lg:h-screen">
+	<section id="accueil" class="relative bg-[#fce7df] lg:h-screen">
 		<div class="absolute left-10 top-10 z-40 h-14 w-14 2xl:fixed 2xl:h-28 2xl:w-28">
 			<Logo />
 		</div>
 		<Home />
 	</section>
-	<section id="1" class="bg-green-50">
+	<section id="musicotherapie" class="bg-green-50">
 		<Musico />
 	</section>
-	<section id="2" class="bg-pink-100">
+	<section id="cours" class="bg-pink-100">
 		<Cours />
 	</section>
-	<section id="3" class="h-screen">
+	<section id="contact" class="h-screen bg-[#f0f7f6]">
 		<Contact />
 	</section>
 </div>

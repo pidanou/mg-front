@@ -33,7 +33,7 @@
 		},
 		{
 			title: 'Liens utiles',
-			description: `<a class="underline" aria-label="Plus d'information sur les musicothérapeutes" href="https://www.musicotherapeutes.fr" target="_blank">musicotherapeutes.fr</a> <br> <a class="underline" aria-label="Plus d'indormation sur la musicothérapie" href="https://francemusicotherapie.fr" target="_blank">francemusicotherapie.fr</a>`
+			description: `<a class="underline" aria-label="Plus d'information sur les musicothérapeutes" href="https://www.musicotherapeutes.fr" target="_blank">musicotherapeutes.fr</a> <br> <a class="underline" aria-label="Plus d'information sur la musicothérapie" href="https://francemusicotherapie.fr" target="_blank">francemusicotherapie.fr</a>`
 		}
 	];
 
@@ -96,13 +96,13 @@
 
 <div class="flex w-screen flex-col gap-6 p-10 lg:p-20 2xl:flex-row">
 	<div class="flex w-full flex-col items-start justify-start 2xl:h-full 2xl:w-2/5 2xl:p-20">
-		<div class="text-4xl font-bold 2xl:text-5xl">
+		<h2 class="text-4xl font-bold 2xl:text-5xl">
 			La <br /><span class="font-black text-[#de7433] hover:italic hover:underline"
 				>musicothérapie</span
 			>,<br />
 			une démarche de soin par la musique
 			<span class="font-black text-[#de7433] hover:italic hover:underline">pour tous</span>
-		</div>
+		</h2>
 		<Accordion.Root type="single" class="mt-10 w-full">
 			{#each content as item, index (item.title + index)}
 				<Accordion.Item class="border-none" value={index.toFixed()}>
@@ -115,8 +115,15 @@
 				</Accordion.Item>
 			{/each}
 		</Accordion.Root>
+		<a
+			href="#contact"
+			onclick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+			class="mt-10 inline-block rounded-full bg-[#de7433] px-6 py-3 text-sm font-bold text-white shadow transition-colors hover:bg-[#c4622a]"
+		>
+			Prendre rendez-vous →
+		</a>
 	</div>
-	<div class="w-full 2xl:h-screen 2xl:w-3/5">
+	<div class="w-full overflow-hidden 2xl:h-screen 2xl:w-3/5">
 		<div class="flex h-full w-full 2xl:p-20">
 			<AnimatedTooltip items={people} />
 		</div>
