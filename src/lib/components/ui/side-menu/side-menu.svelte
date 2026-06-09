@@ -23,10 +23,11 @@
 <div class="flex h-full flex-col items-end justify-between gap-6 pr-3">
 	<div></div>
 	<div class="flex flex-col gap-6 max-lg:hidden">
-		{#each [0, 1, 2, 3] as index}
+		{#each [['accueil', 'Accueil'], ['musicotherapie', 'Musicothérapie'], ['cours', 'Cours de piano'], ['contact', 'Contact']] as [id, label], index}
 			<button
-				aria-label={index.toString()}
-				onclick={() => onclick(index)}
+				aria-label={label}
+				title={label}
+				onclick={() => onclick(id)}
 				class={cn('z-100 h-min w-min', className)}
 			>
 				<Note
